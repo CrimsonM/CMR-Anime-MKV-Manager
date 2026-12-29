@@ -1,0 +1,213 @@
+CMR HOME VIDEO   /   ANIME MKV MANAGER   /   3.5.2
+==================================================
+
+YOUR FIRST LOCAL SCAN
+
+1. Extract the ZIP. Open CMR-Anime-Manager.exe on a Windows PC with
+   .NET Framework 4.8 and a recent MKVToolNix installation. No Python
+   or installation of the CMR app is needed. If prompted, click Tools
+   folder and select the trusted MKVToolNix installation containing
+   mkvmerge.exe, mkvpropedit.exe and mkvextract.exe.
+2. For a read-only first pass, click Audio > Inspect only. This clears
+   editing options and enables gap and duplicate detection.
+3. Click Choose files (Ctrl+O) to open individual MKVs. Hold Ctrl to
+   select separate episodes or Shift to select a range, then click Open.
+   Only the selected files are scanned. For a whole directory, click
+   Choose folder. Include subfolders on the Audio tab controls folder
+   scans. You can also drop MKVs or folders onto the window.
+   Each new selection replaces the current preview. Cancel keeps it.
+   Click Collection report for findings or Export CSV to save the scan.
+4. Choose settings, then click Scan again. Local editing tabs share
+   settings. TMDB and removal modes suspend other edits.
+5. Click a row to inspect it. Before / after shows the proposed filename,
+   title, cover and track changes. The checkbox selects the file for
+   editing. Warnings start unchecked. Select ready includes warning rows.
+6. Check the storage estimate, close playback and try one episode first.
+   Apply selected asks for confirmation. Stop finishes the current file.
+   Rescan after applying to see the newly saved metadata.
+
+Version 3.5.2 uses your saved preferences from earlier versions. It starts
+with TMDB and removal modes off. Local settings are saved on exit.
+
+TMDB NAMING AND ARTWORK
+
+1. Complete step 1 above. Open TMDB > Connection and enter your v3 API key
+   or API read access token directly on your PC. Select Test and connect,
+   then Close. Leave the box unchecked to use the key for this session.
+   Saving uses Windows data protection for your user account in
+   %LOCALAPPDATA%\CMR Anime Manager\tmdb.dpapi. Forget key clears it.
+2. Enable Use TMDB for scans. Select Auto, TV or Movies. Online mode
+   suspends the local editing options. Include subfolders and the fallback
+   season still apply. TMDB mode starts off each session.
+3. Drop your MKVs or folder onto the window. If the files are already
+   loaded, click TMDB scan. Review Before / after. A typical proposed
+   filename is
+   [CMR] High School DxD (2012) - S01E03 - I Made a Friend!.mkv
+   Titles and numbering depend on TMDB. Existing [CMR] tags are kept. Add
+   [CMR] prefix supplies a missing tag. Existing movie edition markers are
+   preserved. External subtitles and art keep their names.
+4. For a wrong or skipped match, highlight the row, click Match selected,
+   then search by name or enter # followed by the numeric TMDB ID. If you
+   edit the search text, search again. Choose a movie or show. For TV, set
+   the season, click Load episodes and pick the episode. Try season 0 for
+   specials and OVAs. Confirm with Match and rescan. The optional batch
+   setting keeps each episode number for matching files in that folder and
+   preserves earlier manual matches on other rows. Manual matches last
+   until you close the app. Check numbering against your Plex episode
+   order.
+5. Missing episodes compares matched files with the scanned seasons.
+   Finish the scan before opening this report. It excludes future air
+   dates and flags undated entries. Seasons with no matches are excluded.
+   Resolve skipped files first.
+6. Optional settings let you write the internal title, embed a poster or
+   create a Plex image beside the MKV using an episode still or movie
+   poster. Images depend on availability. The app does not edit your Plex
+   server. For a report only, clear all editing options.
+7. Check the rows you want and click Apply selected. Try one file first.
+   Artwork is downloaded when applying. Use Undo preview for recovery.
+
+Connecting contacts TMDB. Online searches send title text derived from
+filenames or manual input, years, IDs and season numbers to TMDB.
+Artwork requests go to image.tmdb.org. Video files stay on your PC.
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+PROFILES
+
+Select Anime, Movies or TV shows and click Load. Set the options you
+want, choose the target profile and click Save profile. This replaces
+that preset. The dropdown alone does not load or save anything.
+The unsaved defaults are dual audio for Anime, a neutral inspection
+setup for Movies, and episode numbering plus gap detection for TV shows.
+Personal image paths are saved. Keep those files accessible. The selected
+tools folder and theme are shared across profiles. Removal modes are
+never saved. Preferences and profile files are local to this account in
+%LOCALAPPDATA%\CMR Anime Manager.
+
+AUDIO AND SUBTITLES
+
+English dub       English default + Match subtitles to audio
+Japanese audio    Japanese default + Match subtitles to audio
+Preserve flags    Keep current default + both subtitle flag options off
+
+The matcher uses titles and language tags. It cannot listen to dialogue.
+It recognizes common language misspellings. Dual-audio track edits
+require one clear Japanese and one clear English main track. Commentary
+and descriptive tracks are excluded from main-track selection. Missing
+or ambiguous pairs are flagged. File naming and artwork can still run.
+Standardizing names replaces the original titles of recognized tracks.
+
+Matching selects English Signs & Songs for dubbed audio or English Full
+for Japanese audio. No unique match leaves the subtitle default alone.
+Force signs and songs only sets the forced flag on recognized English
+signs and songs tracks and clears it on full English subtitle tracks.
+Player settings and remembered choices can override these flags.
+
+COLLECTION CHECKS
+
+Find duplicates compares same-size MKVs across the scan using SHA-256.
+This may take time on a large drive. A byte-identical copy is different
+from two releases with the same episode number. Both are reported. Files
+with different tags, edits or encodes may have different hashes. Nothing
+is automatically deleted.
+
+Find episode gaps groups recognized episodes by folder, series and season.
+It checks from episode 1 to the highest observed number. This local check
+cannot infer missing finales or absent seasons. Use the TMDB tab to
+check for missing finales. Scanning part of a folder can show gaps.
+Collection report lists review notes. CSV includes names, track details,
+preview, warnings and results.
+
+MEDIA INFO AND COMPARISON
+
+Select an episode in a normal scan. Media info shows MKVToolNix data,
+including available frame rate, resolution, codec, track statistics,
+audio sample rate, channels, language, chapters and attachments. Some
+files omit statistics. For a separate full MediaInfo report, click
+MediaInfo CLI inside that viewer and select a trusted MediaInfo.exe
+from the command-line edition. This optional tool is not bundled.
+Before / after compares scanned and proposed metadata. Copy text copies
+the displayed report. To refresh the original values, rescan the folder.
+
+ARTWORK
+
+Artwork only sets both options and disables unrelated edits. Uncheck
+either option to apply only one. Choose image accepts PNG or JPEG up to
+32 MiB and 32 megapixels. JPEGs are converted to PNG. Click CMR to go
+back to the original retro Home Video logo included in the EXE.
+
+Embed MKV cover art adds cover.png without re-encoding the video.
+Create Plex thumbnail writes a PNG beside the final MKV with the same
+base name. Existing recognized artwork is preserved. Image display
+depends on the player. In Plex, enable Use local assets in the TV library,
+scan for changes and refresh metadata if necessary.
+
+Remove selected cover is an independent removal mode. Choose the image
+you originally used, click Scan and review the preview. The app checks
+the embedded cover.png against that image using mkvextract. It skips
+mismatches or ambiguous covers. Fonts and other attachments stay in
+place. To replace a cover, remove it, rescan, then add the new image.
+
+Remove Plex thumbnails acts only on external episode images. By default
+it matches the built-in CMR logo. Include non-CMR images lists other
+matching PNG, JPG, JPEG and WebP sidecars for manual review, including
+custom thumbnails. Multiple matches and links are skipped. Images move
+to .CMR-Backups. While in this mode, Restore images previews recovery
+without overwriting current images. Uncheck removal to return to editing.
+This program does not access Plex or its cached images.
+
+METADATA AND FILENAME FORMATTING
+
+Plex numbering only changes the episode filename as shown below.
+
+  High School DxD - E03 - I Made a Friend!.mkv
+  High School DxD - S01E03 - I Made a Friend!.mkv
+
+Explicit SxxExx or 1x03 numbering takes precedence over Season 03, S03
+or Specials folders, then the fallback season (0 to 99, default 1).
+Set 0 for specials when needed. Single E03, EP03 and Episode 03 tokens
+are recognized. Review mixed seasons, bonus material and multi-episode
+files. The app does not guess from bare numbers or move folders.
+If numbering is unclear, Add [CMR] to filename still works independently.
+Review the unchecked rows before applying any changes.
+Filename conflicts are skipped. Existing external subtitles and artwork
+do not follow a rename. Review warnings and match those names separately.
+
+Filename only adds [CMR] without internal edits. To use both options,
+select Format as S01E01 and Add [CMR] to filename. Internal title tagging
+is independent. Remove leading group tag applies to internal titles and
+track names. Enter the group name without brackets, for example Judas.
+
+SPACE AND BACKUPS
+
+The number beside Before / after is the checked batch's estimated extra
+storage. Click it or Backups > Storage estimate for per-drive and per-file
+details. This is a conservative estimate for sequential processing. Free
+space on mapped shares or mounted volumes may be unavailable or change.
+Each edited MKV needs room for a full copy. A 10 GB batch may need
+another 10 GB plus artwork and overhead. Thumbnail-only edits do not
+make an extra copy of the video.
+
+Backups > Manage backups opens a folder picker. Choose your media folder
+to inventory recognized records in .CMR-Backups. Include subfolders on
+Audio controls recursion. Active files and unrelated files are excluded.
+
+* Highlight an MKV backup or image and select Restore copy to save it
+  under a new name. Existing files cannot be overwritten.
+* For in-place recovery, rescan the original folder with Undo preview,
+  review matching versions, then Restore selected. Undo can reverse
+  renames. A changed file or conflicting filename blocks restoration.
+* Check older than 30 days selects old entries without deleting them.
+  Review the total and checked rows before Delete checked backups.
+  This action is permanent and requires explicit confirmation. Deleting
+  a backup also removes its paired record and that recovery option.
+  Nothing is automatically cleared. Verify playback before cleanup.
+
+A .bak is an original MKV. Its .bak.txt contains verification hashes and
+names. Keep them together. A .art file is a thumbnail undo record. A
+.removed or .png.saved file stores an image. Removing a record can
+prevent undo. Do not rename the media or move its backups separately.
+
+Use writable storage that supports file replacement. Locked episodes,
+very long paths and incompatible shares can cause errors. Read the
+preview or export CSV for details. The EXE is unsigned. Source code and
+an optional Windows build command are included in Source.
